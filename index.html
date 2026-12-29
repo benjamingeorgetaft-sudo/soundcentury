@@ -33,10 +33,13 @@ main::before{content:"";position:absolute;z-index:4;left:0;right:0;top:calc(var(
 #reel{position:absolute;top:0;left:0;right:0;height:var(--h);overflow:hidden;transition:opacity .7s ease,transform 1.8s var(--out)}
 .intro #reel{opacity:0;transform:scale(1.12)}
 .shot,.shot img{position:absolute;inset:0;width:100%;height:100%}
-#film{position:absolute;z-index:3;top:50%;left:50%;width:max(100%,calc(var(--h)*16/9));height:max(100%,56.25vw);transform:translate(-50%,-50%) scale(var(--zoom,1.02));border:0;opacity:0;visibility:hidden;pointer-events:none}
-.rolling #film{opacity:1;visibility:visible;transition:opacity .4s}
+#film{position:absolute;z-index:3;top:50%;left:50%;width:max(100%,calc(var(--h)*16/9));height:max(100%,56.25vw);transform:translate(calc(-50% + var(--fx,0px)),calc(-50% + var(--ty,0px))) scale(var(--zoom,1.08));border:0;opacity:0;visibility:hidden;pointer-events:none}
+.rolling #film{opacity:1;visibility:visible;transition:opacity .4s,transform 1.1s var(--glide)}
+.intro #film{--ty:var(--iy)!important}
 .book #film{transition:opacity .4s,transform 1.1s var(--glide)!important;transform:translate(-50%,calc(-50% + var(--fy,0px))) scale(var(--fs,1))}
-.cue #shots{visibility:hidden}.cue #reel{transition-duration:.18s,1.8s}.cue.rolling #film{transition:opacity .12s} /* reel is ready: no still showing through the fade */
+/* YouTube shows a pause symbol in the middle of the video for a few seconds after it starts. The logo covers it on the first page, a still covers it on the booking page */
+.book.hush #film{opacity:0}.book.hush #shots{visibility:visible}.book #shots{height:calc(var(--floor) + 116px)}
+.cue #shots{visibility:hidden}.cue #reel{transition-duration:.18s,1.8s}.cue.rolling #film{transition:opacity .12s,transform 1.1s var(--glide)} /* reel is ready: no still showing through the fade */
 .shot{clip-path:inset(0 0 0 100%);z-index:0}
 .shot img{object-fit:cover;object-position:var(--x) 50%}
 .shot.was{clip-path:inset(0);z-index:1}
@@ -48,10 +51,10 @@ main::before{content:"";position:absolute;z-index:4;left:0;right:0;top:calc(var(
 .book #reel::after{opacity:0}
 
 /* the logo, exactly as drawn: opens the page, docks over the reel, then its moon rises over the set */
-#logo{--w:min(86vw,400px,50vh);translate:0 var(--sy,0px);position:absolute;z-index:6;top:0;left:50%;width:var(--w);margin-left:calc(var(--w)/-2);aspect-ratio:907/463;transform-origin:0 0;transform:translateY(var(--dock,55vh));pointer-events:none}
+#logo{--w:min(86vw,400px,50vh);position:absolute;z-index:6;top:0;left:50%;width:var(--w);margin-left:calc(var(--w)/-2);aspect-ratio:907/463;transform-origin:0 0;transform:translateY(var(--dock,55vh));pointer-events:none}
 .ready #logo{transition:transform 1.1s var(--glide)}
 .intro #logo{transform:translate(-3%,calc(47vh - 50%)) scale(1.06)}
-.book #logo{transform:translate(var(--bx),calc(env(safe-area-inset-top,0px) + var(--by,34px))) scale(var(--bs,1.7))}
+.book #logo{opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
 #mark{position:absolute;left:22.05%;top:0;width:57.9%;aspect-ratio:525/260}
 #mark svg{overflow:visible}
 #mark img,#mark svg,#mark::before{position:absolute;inset:0;width:100%;height:100%}
@@ -94,7 +97,7 @@ main::before{content:"";position:absolute;z-index:4;left:0;right:0;top:calc(var(
 #book{position:absolute;inset:0;z-index:5;overflow-y:auto;visibility:hidden;opacity:0;transition:opacity .5s,visibility 0s .5s}
 .book #book{visibility:visible;opacity:1;transition:opacity .9s}
 #sky{--y:calc(env(safe-area-inset-top,0px) + var(--floor,170px));position:fixed;inset:0;pointer-events:none;background:linear-gradient(#0000004d 0,#00000026 calc(var(--y)*.5),#00000059 var(--y),#000000c4 calc(var(--y) + 46px),#000 calc(var(--y) + 104px))}
-#sheet{position:relative;max-width:440px;min-height:100%;margin:auto;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;padding:calc(env(safe-area-inset-top,0px) + var(--cloud,180px) + 20px) 30px calc(env(safe-area-inset-bottom,0px) + 16px)}
+#sheet{position:relative;max-width:440px;min-height:100%;margin:auto;display:flex;flex-direction:column;justify-content:flex-start;text-align:center;padding:calc(env(safe-area-inset-top,0px) + var(--cloud,180px) + 20px) 30px calc(env(safe-area-inset-bottom,0px) + 16px)}
 .book #form>*,.book #done>*,.book nav{animation:lift .9s var(--out) both .45s}
 .book #form>.f1{animation-delay:.55s}.book #form>.f2{animation-delay:.63s}.book #form>.btn{animation-delay:.71s}.book #form>.note,.book nav{animation-delay:.8s}
 @keyframes lift{from{opacity:0;transform:translateY(26px)}}
@@ -127,6 +130,7 @@ nav a:hover,nav button:hover{color:var(--moon)}
 /* fine film grain */
 main::after{content:"";position:absolute;inset:0;z-index:8;pointer-events:none;opacity:.045;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1 0 0 0 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
 @media(max-height:780px){#sheet{padding-bottom:4px}.lead{margin:10px auto 20px}input{height:40px;margin-bottom:14px}.err{margin:-8px 0 10px}.note{margin-top:14px}nav{margin-top:0}#thanks{font-size:29px}}
+@media(min-height:781px){.lead{margin:14px auto 38px}nav{margin-top:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -209,31 +213,29 @@ let i = -1, t = 0, wait = 5, last = 0, paused = false, booking = false, film = n
 // the logo sits in one place and moves between the opening, the reel and the booking screen
 let sky = 0;
 const place = () => {
-  const l = $('logo'), w = l.offsetWidth, left = (innerWidth - w) / 2;
   const set = (k, v) => body.style.setProperty(k, v + 'px');
-  // the moon grows to fill the sky above the headline, and sits centred in it
   const nav = document.querySelector('#book nav');
   if (!$('form').hidden) sky = $('form').offsetHeight + nav.offsetHeight + parseFloat(getComputedStyle(nav).marginTop) + parseFloat(getComputedStyle($('sheet')).paddingBottom);
-  const free = Math.max(innerHeight - sky, 130), tall = .2945 * w;
-  const s = Math.max(1, Math.min(innerWidth * .49 / (.352 * w), 2.4, (free - 44) / tall)), top = Math.max(16, (free - s * tall) * .5);
-  set('--cloud', top + s * tall);
+  const free = Math.max(innerHeight - sky, 130);   // the space above the headline
+  const up = $('form').hidden ? innerHeight * .5 : Math.max(free * .55, 60);   // headline sits high, the rest follows
+  set('--cloud', up); set('--floor', up - 6);
   set('--dock', $('slot').offsetTop + $('title').offsetTop);
-  set('--bx', innerWidth / 2 - left - s * w * .5656);   // moon on the centre line
-  set('--by', top); set('--floor', top + s * w * .2818);   // where the cloud's flat base lands
-  body.style.setProperty('--bs', s);
-  // on the booking page the film shrinks to fill just the space around the logo
-  const h = innerHeight - 110, fh = Math.max(h, innerWidth * .5625), band = top + s * w * .2818 + 120, bar = 72, fs = Math.max(band / (fh - bar), innerWidth / (fh * 16 / 9));   // bar: YouTube's title strip, kept off the top edge
+  // on the booking page the film shrinks to fill just the space above the headline
+  const h = $('reel').offsetHeight, fh = Math.max(h, innerWidth * .5625), band = up + 110, bar = 72, fs = Math.max(band / (fh - bar), innerWidth / (fh * 16 / 9));   // bar: YouTube's title strip, kept off the top edge
   body.style.setProperty('--fs', fs); set('--fy', fs * (fh / 2 - bar) - h / 2);
+  // on the first page the middle of the video sits behind the moon
+  const w = $('logo').offsetWidth, dx = .0656 * w, c = $('slot').offsetTop + $('title').offsetTop + .16 * w;
+  set('--fx', dx); body.style.setProperty('--ty', c - h / 2 + 'px'); set('--iy', .47 * innerHeight - .0856 * w - h / 2);
+  $('reel').style.setProperty('--zoom', ZOOM * Math.max(1, 2 * Math.max(c, h - c) / fh, (innerWidth + 2 * dx) / (fh * 16 / 9)));
 };
-$('book').onscroll = () => $('logo').style.setProperty('--sy', -$('book').scrollTop + 'px');
 addEventListener('resize', place); place();
 
 requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add('ready')));
-// the reel waits on its first frame until the logo opening clears
+// the reel keeps playing, muted and unseen, behind the logo opening, then jumps to its first shot. Pausing it instead makes YouTube flash a pause symbol
 let opened = false, held = false;
 setTimeout(() => {
   body.classList.remove('intro'); opened = true;
-  if (held) { held = false; if (!booking) film.playVideo(); }
+  if (held) { held = false; if (!booking) { film.seekTo(START, true); reveal(); } }
 }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 1400);
 
 $('words').innerHTML = WORDS.map(w => `<span>${w}.</span>`).join('');
@@ -277,9 +279,14 @@ function show(n){
   shots.forEach((s,k) => { s.classList.toggle('was', k === i && k !== n); s.classList.toggle('on', k === n); s.setAttribute('aria-hidden', k !== n); });
   i = n; t = n * SECONDS;
 }
+let hushed = 0, cover = 0;
+function hush(){   // YouTube's symbol is about to show
+  body.classList.add('hush'); if (booking) show(cover++ % shots.length);
+  clearTimeout(hushed); hushed = setTimeout(() => body.classList.remove('hush'), 4500);
+}
 function book(){
   if (booking) return;
-  booking = true; body.classList.remove('intro'); body.classList.add('book'); loopOffers(true); if (film) { film.mute(); film.playVideo(); }
+  booking = true; if (body.classList.contains('hush')) show(cover++); body.classList.remove('intro'); body.classList.add('book'); loopOffers(true); if (film) { film.mute(); film.playVideo(); }
   $($('form').hidden ? 'thanks' : 'ask').focus({preventScroll:true});
 }
 function setPaused(v){
@@ -292,7 +299,7 @@ function tick(now){
   if (rolling) {
     const d = Math.min(END, film.getDuration() - .35), c = film.getCurrentTime();
     if (rewinding && c < d - 5) rewinding = false;   // player still reports the old time just after a rewind
-    if (d && !rewinding) { if (c >= d) { rewinding = true; film.seekTo(START, true); if (!booking) book(); } }   // leave before YouTube's end screen
+    if (d && !rewinding) { if (c >= d) { rewinding = true; hush(); film.seekTo(START, true); if (!booking) book(); } }   // leave before YouTube's end screen
   } else if ((!paused || booking) && (wait -= dt) < 0) {  // reel hasn't started: play the stills
     t += dt;
     const n = Math.floor(t / SECONDS);
@@ -301,7 +308,6 @@ function tick(now){
   requestAnimationFrame(tick);
 }
 $('go').onclick = book;
-$('reel').style.setProperty('--zoom', ZOOM);
 if (LINKEDIN) $('linkedin').href = LINKEDIN;
 $('pause').onclick = () => { setPaused(!paused); if (film) paused ? film.pauseVideo() : film.playVideo(); };
 const soundUI = on => { $('sound').setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on'); $('waves').setAttribute('d', on ? 'M14 7q2 3 0 6M16.5 5q4 5 0 10' : 'M14 8l4 4M18 8l-4 4'); };
@@ -311,15 +317,19 @@ $('sound').onclick = () => {
   // some phones stop the video when sound comes on: carry on muted
   setTimeout(() => { if (!booking && !paused && film.getPlayerState() === 2) { film.mute(); soundUI(false); film.playVideo(); } }, 700);
 };
+function reveal(){
+  rolling = true; try { film.unloadModule("captions"); } catch {}
+  body.classList.add('rolling'); $('sound').hidden = false; setPaused(false);
+}
 window.onYouTubeIframeAPIReady = () => {
   const p = new YT.Player('film', {videoId:REEL, host:'https://www.youtube-nocookie.com', width:'100%', height:'100%',
     playerVars:{autoplay:1, mute:1, playsinline:1, controls:0, rel:0, disablekb:1, fs:0, iv_load_policy:3, start:Math.floor(START)},
     events:{
       onReady(){ film = p; p.mute(); p.playVideo(); },
       onStateChange({data}){
-        if (data === 1 && !opened && !booking) { held = true; body.classList.add('cue'); p.pauseVideo(); p.seekTo(START, true); }
+        if (data === 1 && !opened && !booking) { held = true; hush(); body.classList.add('cue'); }
         else if (held) return;
-        else if (data === 1) { rolling = true; try { p.unloadModule("captions"); } catch {} body.classList.add('rolling'); $('sound').hidden = false; setPaused(false); }
+        else if (data === 1) { if (!rolling || paused) hush(); reveal(); }
         else if (data === 2 && !booking) setPaused(true);
         else if (data === 0) { p.seekTo(START, true); p.playVideo(); if (!booking) book(); }
       },
@@ -353,7 +363,7 @@ $('form').onsubmit = async e => {
   $('thanks').textContent = sent ? 'Check your inbox' : 'Now hit send';
   $('next').textContent = sent ? `Ben’s email is on its way to ${email}. Not there in a few minutes? Look in spam.` : 'Your email to Ben is written. Send it from your mail app and Ben will reply there.';
   $('again').hidden = sent; $('again').href = link;
-  $('form').hidden = true; $('done').hidden = false; $('thanks').focus({preventScroll:true});
+  $('form').hidden = true; $('done').hidden = false; place(); $('thanks').focus({preventScroll:true});
   if (!sent) location.href = link;
 };
 show(0);
