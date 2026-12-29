@@ -35,6 +35,7 @@ main::before{content:"";position:absolute;z-index:4;left:0;right:0;top:calc(var(
 .shot,.shot img{position:absolute;inset:0;width:100%;height:100%}
 #film{position:absolute;z-index:3;top:50%;left:50%;width:max(100%,calc(var(--h)*16/9));height:max(100%,56.25vw);transform:translate(-50%,-50%) scale(var(--zoom,1.02));border:0;opacity:0;visibility:hidden;pointer-events:none}
 .rolling #film{opacity:1;visibility:visible;transition:opacity .4s}
+.book #film{transition:opacity .4s,transform 1.1s var(--glide)!important;transform:translate(-50%,calc(-50% + var(--fy,0px))) scale(var(--fs,1))}
 .cue #shots{visibility:hidden}.cue #reel{transition-duration:.18s,1.8s}.cue.rolling #film{transition:opacity .12s} /* reel is ready: no still showing through the fade */
 .shot{clip-path:inset(0 0 0 100%);z-index:0}
 .shot img{object-fit:cover;object-position:var(--x) 50%}
@@ -43,12 +44,13 @@ main::before{content:"";position:absolute;z-index:4;left:0;right:0;top:calc(var(
 .shot.on img{animation:push 4s linear both}
 @keyframes wipe{from{clip-path:inset(0 0 0 100%)}}
 @keyframes push{from{transform:scale(1.14)}to{transform:scale(1)}}
-#reel::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(#000000d9,#000000a6 11%,#0000 27%,#0000 48%,#0000008c 68%,#000000e0 84%,#000 97%)}
+#reel::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(#000000d9,#000000a6 11%,#0000 27%,#0000 48%,#0000008c 68%,#000000e0 84%,#000 97%);transition:opacity 1s}
+.book #reel::after{opacity:0}
 
 /* the logo, exactly as drawn: opens the page, docks over the reel, then its moon rises over the set */
-#logo{--w:min(76vw,340px,42vh);translate:0 var(--sy,0px);position:absolute;z-index:6;top:0;left:50%;width:var(--w);margin-left:calc(var(--w)/-2);aspect-ratio:907/463;transform-origin:0 0;transform:translateY(var(--dock,55vh));pointer-events:none}
+#logo{--w:min(86vw,400px,50vh);translate:0 var(--sy,0px);position:absolute;z-index:6;top:0;left:50%;width:var(--w);margin-left:calc(var(--w)/-2);aspect-ratio:907/463;transform-origin:0 0;transform:translateY(var(--dock,55vh));pointer-events:none}
 .ready #logo{transition:transform 1.1s var(--glide)}
-.intro #logo{transform:translate(-7%,calc(47vh - 50%)) scale(1.14)}
+.intro #logo{transform:translate(-3%,calc(47vh - 50%)) scale(1.06)}
 .book #logo{transform:translate(var(--bx),calc(env(safe-area-inset-top,0px) + var(--by,34px))) scale(var(--bs,1.7))}
 #mark{position:absolute;left:22.05%;top:0;width:57.9%;aspect-ratio:525/260}
 #mark svg{overflow:visible}
@@ -65,9 +67,9 @@ main::before{content:"";position:absolute;z-index:4;left:0;right:0;top:calc(var(
 @keyframes fade{from{opacity:0}}
 @keyframes word{from{opacity:0;clip-path:inset(0 50%)}to{clip-path:inset(0 0)}}
 
-#title{position:absolute;z-index:5;left:0;right:0;bottom:0;max-width:520px;margin:auto;padding:0 var(--gut) calc(env(safe-area-inset-bottom,0px) + 24px);text-align:center;transition:opacity .4s}
-#slot{width:min(76vw,340px,42vh);aspect-ratio:907/463;margin:0 auto}
-#title p{margin:14px 0 20px;font-size:min(20px,5vw);white-space:nowrap;color:var(--soft);transition:opacity .6s .4s,transform .9s var(--out) .4s}
+#title{position:absolute;z-index:5;left:0;right:0;bottom:0;max-width:520px;margin:auto;padding:0 var(--gut) calc(env(safe-area-inset-bottom,0px) + clamp(26px,5vh,48px));text-align:center;transition:opacity .4s}
+#slot{width:min(86vw,400px,50vh);aspect-ratio:907/463;margin:0 auto}
+#title p{margin:clamp(16px,3vh,28px) 0 clamp(20px,3.6vh,34px);font-size:min(28px,7.2vw,4vh);line-height:1.35;white-space:nowrap;color:var(--soft);transition:opacity .6s .4s,transform .9s var(--out) .4s}
 #title .btn{transition:opacity .6s .5s,transform .9s var(--out) .5s}
 #roll{display:inline-block;height:1.35em;overflow:hidden;vertical-align:bottom;color:var(--moon);transition:width .35s var(--out)}
 #words{display:flex;flex-direction:column;align-items:flex-start;transition:transform .35s var(--out)}
@@ -81,21 +83,17 @@ main::before{content:"";position:absolute;z-index:4;left:0;right:0;top:calc(var(
 .btn::after{content:"";position:absolute;z-index:-1;inset:1.5px;border-radius:99px;background:radial-gradient(120% 130% at 50% -30%,#5a5853,#1d1c1b 52%,#0b0b0b)}
 @keyframes orbit{to{transform:rotate(1turn)}}
 .btn:active::after{background:#35332f}
-#go{width:auto;min-width:216px;min-height:52px;font-size:19px;margin:0 auto 6px}
+#go{width:auto;min-width:min(290px,74vw);min-height:64px;font-size:23px;margin:0 auto 6px}
 .btn:disabled{opacity:.6}
 #tools{position:absolute;z-index:7;top:calc(env(safe-area-inset-top,0px) + 14px);left:14px;right:14px;display:flex;pointer-events:none;transition:opacity .6s .6s}
 #pause{margin-left:auto}
 #tools button{pointer-events:auto;width:46px;height:46px;border:1px solid #ffffff4d;border-radius:50%;background:#00000059;display:grid;place-items:center;cursor:pointer;padding:0}
 #tools svg{width:18px;fill:currentColor}
 
-/* booking: drops down over the reel */
-#book{position:absolute;inset:0;z-index:5;overflow-y:auto;background:#000;visibility:hidden;transform:translateY(-100%);transition:transform .8s var(--glide),visibility 0s .8s}
-.book #book{visibility:visible;transform:none;transition:transform 1.1s var(--glide)}
-/* the logo's moon over a sea of sound waves, lit down the middle by its light */
-#sky{--y:calc(env(safe-area-inset-top,0px) + var(--floor,170px));position:absolute;inset:0;overflow:hidden;pointer-events:none;background:#000}
-#sky i{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + var(--moon-y,120px));width:900px;height:900px;margin:-450px;border-radius:50%;background:repeating-conic-gradient(#fffffb00 0 5deg,#fffffb2b 9deg,#fffffb00 14deg 21deg,#fffffb17 26deg,#fffffb00 32deg 40deg);-webkit-mask:radial-gradient(#000 14%,#0000 62%);mask:radial-gradient(#000 14%,#0000 62%);animation:rays 90s linear infinite}
-#sky canvas{position:absolute;left:0;top:var(--y);width:100%;height:calc(100% - var(--y));background:#000}
-@keyframes rays{to{transform:rotate(1turn)}}
+/* booking: the reel keeps playing behind the logo and melts into black under the form */
+#book{position:absolute;inset:0;z-index:5;overflow-y:auto;visibility:hidden;opacity:0;transition:opacity .5s,visibility 0s .5s}
+.book #book{visibility:visible;opacity:1;transition:opacity .9s}
+#sky{--y:calc(env(safe-area-inset-top,0px) + var(--floor,170px));position:fixed;inset:0;pointer-events:none;background:linear-gradient(#0000004d 0,#00000026 calc(var(--y)*.5),#00000059 var(--y),#000000c4 calc(var(--y) + 46px),#000 calc(var(--y) + 104px))}
 #sheet{position:relative;max-width:440px;min-height:100%;margin:auto;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;padding:calc(env(safe-area-inset-top,0px) + var(--cloud,180px) + 20px) 30px calc(env(safe-area-inset-bottom,0px) + 16px)}
 .book #form>*,.book #done>*,.book nav{animation:lift .9s var(--out) both .45s}
 .book #form>.f1{animation-delay:.55s}.book #form>.f2{animation-delay:.63s}.book #form>.btn{animation-delay:.71s}.book #form>.note,.book nav{animation-delay:.8s}
@@ -117,13 +115,12 @@ input[aria-invalid=true]{background-image:linear-gradient(90deg,#ff9c8b00,#ff9c8
 .err{color:#ffb3a5;font-size:18px;margin:-14px 0 18px}
 .trap{position:absolute;left:-9999px}
 .note{text-wrap:balance;font-size:min(17px,4.2vw);color:var(--soft);margin-top:18px}
-/* the verse, set like a title card between the sound and pause buttons */
-.verse{position:absolute;z-index:6;top:calc(env(safe-area-inset-top,0px) + 20px);left:68px;right:68px;margin:0;text-align:center;font-size:min(15px,4vw);line-height:1.4;letter-spacing:.02em;text-wrap:balance;color:#f3f2ee;text-shadow:0 1px 10px #000000b3;transition:opacity .6s .9s}
+/* the verse reference, level with the sound and pause buttons */
+.verse{position:absolute;z-index:6;top:calc(env(safe-area-inset-top,0px) + 14px);left:66px;right:66px;height:46px;margin:0;display:flex;align-items:center;justify-content:center;gap:12px;white-space:nowrap;font:500 min(15px,4vw)/1 Cinzel,"Trajan Pro",Georgia,serif;letter-spacing:.08em;color:var(--moon);text-shadow:0 1px 10px #000000b3;transition:opacity .6s .9s}
+.verse::before,.verse::after{content:"";width:18px;height:1px;background:linear-gradient(90deg,#fffffb00,#fffffb99)}
+.verse::after{transform:scaleX(-1)}
 .intro .verse{opacity:0}
 .book .verse{opacity:0;visibility:hidden;transition:opacity .3s}
-.verse cite{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:9px;white-space:nowrap;font:500 min(12px,3.3vw)/1.3 Cinzel,"Trajan Pro",Georgia,serif;letter-spacing:.12em;color:var(--moon)}
-.verse cite::before,.verse cite::after{content:"";width:22px;height:1px;background:linear-gradient(90deg,#fffffb00,#fffffb80)}
-.verse cite::after{transform:scaleX(-1)}
 nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 min(20px,4.4vw);margin-top:8px}
 nav a,nav button{min-height:44px;display:inline-flex;align-items:center;background:none;border:0;padding:0;font-size:min(18px,4.6vw);color:var(--soft);text-decoration:none;cursor:pointer}
 nav a:hover,nav button:hover{color:var(--moon)}
@@ -144,17 +141,17 @@ main::after{content:"";position:absolute;inset:0;z-index:8;pointer-events:none;o
 
   <section id="title">
     <div id="slot"></div>
-    <p><span class="sr">The shirt worked. Imagine your video.</span><span aria-hidden="true">The shirt worked. Imagine your <span id="roll"><span id="words"></span></span></span></p>
+    <p><span class="sr">The shirt worked. Imagine your video.</span><span aria-hidden="true">The shirt worked.<br>Imagine your <span id="roll"><span id="words"></span></span></span></p>
     <button class="btn" id="go">Make it real</button>
   </section>
-  <p class="verse">“So, whether you eat or drink, or whatever you do, do all to the glory of God!” <cite>1st Corinthians 10:31</cite></p>
+  <p class="verse">1st Corinthians 10:31</p>
   <div id="tools">
     <button id="sound" aria-label="Turn sound on" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7h4l5-4v14l-5-4H2z"/><path id="waves" fill="none" stroke="currentColor" stroke-width="2" d="M14 8l4 4M18 8l-4 4"/></svg></button>
     <button id="pause" aria-label="Pause"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg></button>
   </div>
 
   <section id="book" aria-label="Contact Ben">
-    <div id="sky" aria-hidden="true"><i></i><canvas id="sea"></canvas></div>
+    <div id="sky" aria-hidden="true"></div>
     <div id="sheet">
       <form id="form" novalidate>
         <h2 id="ask" tabindex="-1"><span class="sr">Book a free concept, script, idea or story</span><span aria-hidden="true">Book a free <span id="offer"><span id="offers"></span></span></span></h2>
@@ -222,37 +219,15 @@ const place = () => {
   set('--cloud', top + s * tall);
   set('--dock', $('slot').offsetTop + $('title').offsetTop);
   set('--bx', innerWidth / 2 - left - s * w * .5656);   // moon on the centre line
-  set('--by', top); set('--floor', top + s * w * .2818); set('--moon-y', top + s * w * .1887);   // where the cloud's flat base lands
+  set('--by', top); set('--floor', top + s * w * .2818);   // where the cloud's flat base lands
   body.style.setProperty('--bs', s);
+  // on the booking page the film shrinks to fill just the space around the logo
+  const h = innerHeight - 110, fh = Math.max(h, innerWidth * .5625), band = top + s * w * .2818 + 120, bar = 72, fs = Math.max(band / (fh - bar), innerWidth / (fh * 16 / 9));   // bar: YouTube's title strip, kept off the top edge
+  body.style.setProperty('--fs', fs); set('--fy', fs * (fh / 2 - bar) - h / 2);
 };
 $('book').onscroll = () => $('logo').style.setProperty('--sy', -$('book').scrollTop + 'px');
 addEventListener('resize', place); place();
 
-// the sea: rows of sound wave, small and close at the horizon, wide and faint near the viewer
-const sea = $('sea'), pen = sea.getContext('2d'), ROWS = 24;
-let sailing = false, lastSea = 0;
-function sail() { if (!sailing) { sailing = true; requestAnimationFrame(swell); } }
-function swell(now) {
-  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) requestAnimationFrame(swell);
-  if (now - lastSea < 30) return;
-  lastSea = now;
-  const W = sea.clientWidth, H = sea.clientHeight, r = Math.min(devicePixelRatio || 1, 2), s = now / 1000;
-  if (sea.width !== Math.round(W * r) || sea.height !== Math.round(H * r)) { sea.width = Math.round(W * r); sea.height = Math.round(H * r); }
-  pen.setTransform(r, 0, 0, r, 0, 0); pen.clearRect(0, 0, W, H);
-  pen.fillStyle = '#000'; pen.lineWidth = 1.2;
-  for (let k = 0; k < ROWS; k++) {
-    const z = k / (ROWS - 1), y = 2 + H * Math.pow(z, 1.75), a = .85 * Math.pow(1 - z, 2.2) + .07, h = z ? 5 + 24 * z : 0, near = 1.7 - z;
-    pen.beginPath();
-    for (let x = -6; x <= W + 6; x += 6) {
-      const u = (x / W - .5) * near, loud = .35 + .65 * Math.pow(Math.sin(u * 2.3 + s * .35 + k * .31), 2);
-      pen.lineTo(x, y - h * loud * (.62 * Math.sin(u * 9 - s * 1.1 + k * .6) + .38 * Math.sin(u * 23 + s * 1.7 + k * 1.1)));
-    }
-    const g = pen.createLinearGradient(0, 0, W, 0);
-    g.addColorStop(0, `rgba(255,255,251,${a * .18})`); g.addColorStop(.5, `rgba(255,255,251,${a})`); g.addColorStop(1, `rgba(255,255,251,${a * .18})`);
-    pen.strokeStyle = g; pen.stroke();
-    pen.lineTo(W + 6, y + 60); pen.lineTo(-6, y + 60);
-  }
-}
 requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add('ready')));
 // the reel waits on its first frame until the logo opening clears
 let opened = false, held = false;
@@ -304,7 +279,7 @@ function show(n){
 }
 function book(){
   if (booking) return;
-  booking = true; sail(); body.classList.remove('intro'); body.classList.add('book'); loopOffers(true); if (film) film.pauseVideo();
+  booking = true; body.classList.remove('intro'); body.classList.add('book'); loopOffers(true); if (film) { film.mute(); film.playVideo(); }
   $($('form').hidden ? 'thanks' : 'ask').focus({preventScroll:true});
 }
 function setPaused(v){
@@ -314,11 +289,11 @@ function setPaused(v){
 }
 function tick(now){
   const dt = Math.min((now - last) / 1000, .1); last = now;
-  if (!booking && rolling) {
+  if (rolling) {
     const d = Math.min(END, film.getDuration() - .35), c = film.getCurrentTime();
-    if (rewinding && c < 3) rewinding = false;   // player still reports the old time just after a rewind
-    if (d && !rewinding) { if (c >= d) book(); }   // leave before YouTube's end screen
-  } else if (!paused && !booking && (wait -= dt) < 0) {  // reel hasn't started: play the stills
+    if (rewinding && c < d - 5) rewinding = false;   // player still reports the old time just after a rewind
+    if (d && !rewinding) { if (c >= d) { rewinding = true; film.seekTo(START, true); if (!booking) book(); } }   // leave before YouTube's end screen
+  } else if ((!paused || booking) && (wait -= dt) < 0) {  // reel hasn't started: play the stills
     t += dt;
     const n = Math.floor(t / SECONDS);
     if (n !== i) show(n);
@@ -340,14 +315,13 @@ window.onYouTubeIframeAPIReady = () => {
   const p = new YT.Player('film', {videoId:REEL, host:'https://www.youtube-nocookie.com', width:'100%', height:'100%',
     playerVars:{autoplay:1, mute:1, playsinline:1, controls:0, rel:0, disablekb:1, fs:0, iv_load_policy:3, start:Math.floor(START)},
     events:{
-      onReady(){ film = p; p.mute(); if (!booking) p.playVideo(); },
+      onReady(){ film = p; p.mute(); p.playVideo(); },
       onStateChange({data}){
-        if (data === 1 && booking) p.pauseVideo();
-        else if (data === 1 && !opened) { held = true; body.classList.add('cue'); p.pauseVideo(); p.seekTo(START, true); }
+        if (data === 1 && !opened && !booking) { held = true; body.classList.add('cue'); p.pauseVideo(); p.seekTo(START, true); }
         else if (held) return;
         else if (data === 1) { rolling = true; try { p.unloadModule("captions"); } catch {} body.classList.add('rolling'); $('sound').hidden = false; setPaused(false); }
         else if (data === 2 && !booking) setPaused(true);
-        else if (data === 0) book();
+        else if (data === 0) { p.seekTo(START, true); p.playVideo(); if (!booking) book(); }
       },
       onApiChange(){ try { p.unloadModule("captions"); } catch {} }, // no auto-captions over the picture
       onError(){ film = null; rolling = false; body.classList.remove('rolling', 'cue'); $('sound').hidden = true; wait = 0; }
